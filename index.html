@@ -5,46 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surat Permohonan Perubahan Email ASN Digital</title>
 <style>
-:root{color-scheme:light;--bg:#e4e9e8;--panel:#fff;--ink:#16282c;--line:#b9c6c7;--accent:#0d5c63;--on:#fff}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a1c;--panel:#1a2629;--ink:#e3eeee;--line:#41575b;--accent:#6cc4c4;--on:#08181a}}
+:root{color-scheme:light;--bg:#e4e9e8;--panel:#fff;--ink:#16282c;--line:#b9c6c7;--accent:#0d5c63;--on:#fff;--err:#b3261e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a1c;--panel:#1a2629;--ink:#e3eeee;--line:#41575b;--accent:#6cc4c4;--on:#08181a;--err:#ff9a92}}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{padding:18px 20px 4px}h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0}
-main{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:20px;padding:16px 20px;align-items:start}
-@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+header{padding:20px 20px 4px;text-align:center}h1{margin:0;font-size:1.35rem}header p{margin:4px auto 0;max-width:60ch}
+main{display:grid;grid-template-columns:minmax(280px,380px) minmax(0,794px);justify-content:center;gap:20px;max-width:1240px;margin:0 auto;padding:16px 20px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 .panel{background:var(--panel);border-radius:8px;padding:16px}
-label{display:block;margin-bottom:10px;font-weight:600}
-input{display:block;width:100%;margin-top:3px;padding:8px;font:inherit;font-weight:400;background:transparent;color:inherit;border:1px solid var(--line);border-radius:5px}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+label,legend{display:block;margin-bottom:10px;font-weight:600}
+fieldset{border:0;margin:0 0 10px;padding:0}legend{padding:0;margin-bottom:6px}
+input,select{display:block;width:100%;margin-top:3px;padding:8px;font:inherit;font-weight:400;background:transparent;color:inherit;border:1px solid var(--line);border-radius:5px}
+select option{color:#000;background:#fff}
+fieldset input[type=email]{margin:0 0 4px}
+label.opt{display:flex;align-items:center;gap:8px;margin:6px 0;font-weight:400}
+.opt input{display:inline;width:auto;margin:0}
+input:disabled{opacity:.5}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--err)}
+.err{display:block;margin-top:3px;color:var(--err);font-weight:400}.err:empty{display:none}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
 button{font:600 14px system-ui,sans-serif;padding:10px 14px;border-radius:5px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
 button.alt{background:transparent;color:var(--accent)}
 :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-#msg{margin:10px 0 0;min-height:1.4em}
+#msg{margin:10px 0 0;min-height:1.4em;text-align:center;color:var(--err)}
 #wrap{overflow:hidden}
-#sheet{width:210mm;min-height:297mm;padding:25.4mm;background:#fff;color:#000;font:12pt/1.35 Arial,Helvetica,sans-serif;transform-origin:top left;overflow-wrap:anywhere}
-#sheet div{min-height:1.35em}
+#sheet{width:210mm;min-height:297mm;padding:25.4mm;background:#fff;color:#000;font:12pt/1.32 Arial,Helvetica,sans-serif;transform-origin:top left;overflow-wrap:anywhere;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+#sheet div{min-height:1.32em}
 .title{text-align:center;font-weight:700}.p{text-align:justify}
 .reason{text-align:center;font-weight:700;font-style:italic;text-decoration:underline}
 .f{display:grid;grid-template-columns:45mm 4mm 1fr;padding-left:12.7mm}
-.sig{margin-left:95mm}.b{font-weight:700}
-@media print{@page{size:A4;margin:25.4mm}body{background:#fff}header,.panel{display:none}main{display:block;padding:0}#wrap{overflow:visible;height:auto!important}#sheet{width:auto;min-height:0;padding:0;transform:none!important}}
+.sigblock{width:max-content;min-width:64.2mm;max-width:100%;margin-left:auto;white-space:nowrap;overflow-wrap:normal}
+.b{font-weight:700}
+@media print{@page{size:A4;margin:25.4mm}body{background:#fff}header,.panel{display:none}main{display:block;padding:0;max-width:none}#wrap{overflow:visible;height:auto!important}#sheet{width:auto;min-height:0;padding:0;transform:none!important;box-shadow:none}}
 </style>
 </head>
 <body>
 <header><h1>Surat Permohonan Perubahan Email ASN Digital</h1><p>Isi data, periksa pratinjau, lalu cetak atau unduh. Data tidak dikirim atau disimpan ke mana pun.</p></header>
 <main>
-<form class="panel" id="form" onsubmit="return false">
-<label>Nama lengkap dan gelar<input id="nama"></label>
-<label>NIP<input id="nip" inputmode="numeric"></label>
-<label>Pangkat/Golongan<input id="pangkat" placeholder="Penata Muda III/a"></label>
-<label>Jabatan<input id="jabatan"></label>
-<label>Instansi<input id="instansi"></label>
-<label>No. telepon/HP<input id="hp" type="tel"></label>
-<label>Alasan perubahan<input id="alasan" list="daftar" value="Email lama sudah tidak aktif"></label>
+<form class="panel" id="form" onsubmit="return false" novalidate>
+<label>Nama lengkap dan gelar<input id="nama" autocomplete="off"></label>
+<label>NIP<input id="nip" inputmode="numeric" maxlength="18" placeholder="18 digit angka" autocomplete="off"></label>
+<label>Pangkat/Golongan<input id="pangkat" placeholder="Penata Muda III/a" autocomplete="off"></label>
+<label>Jabatan<input id="jabatan" autocomplete="off"></label>
+<label>Instansi
+<select id="instansi">
+<option value="">Pilih instansi</option>
+<option>SMA NEGERI 1 KUTACANE</option><option>SMA NEGERI 2 KUTACANE</option><option>SMA NEGERI 3 KUTACANE</option>
+<option>SMA NEGERI 1 BADAR</option><option>SMA NEGERI 2 BADAR</option>
+<option>SMA NEGERI 1 LAWE BULAN</option><option>SMA NEGERI 2 LAWE BULAN</option>
+<option>SMA NEGERI 1 LAWE SIGALA-GALA</option><option>SMA NEGERI 2 LAWE SIGALA-GALA</option><option>SMA NEGERI 3 LAWE SIGALA-GALA</option>
+<option>SMA NEGERI 1 BAMBEL</option><option>SMA NEGERI LAWE SUMUR</option><option>SMA NEGERI 1 LAWE ALAS</option>
+<option>SMA NEGERI SEMADAM</option><option>SMA NEGERI 1 KETAMBE</option><option>SMA NEGERI 1 LEUSER</option>
+<option>SMA NEGERI PERISAI KUTACANE</option><option>SMA NEGERI 1 TANOH ALAS</option><option>SMA NEGERI BABUL RAHMAH</option>
+<option>SMA NEGERI 1 DARUL HASANAH</option>
+<option>SMK NEGERI 1 KUTACANE</option><option>SMK NEGERI 2 KUTACANE</option><option>SMK NEGERI 3 KUTACANE</option><option>SMK NEGERI 4 KUTACANE</option>
+<option>SMK NEGERI DARUL HASANAH</option><option>SMK-PP NEGERI KUTACANE</option>
+<option>SLB NEGERI SEMADAM</option><option>SLB NEGERI ACEH TENGGARA</option>
+</select></label>
+<label>No. telepon/HP<input id="hp" type="tel" inputmode="numeric" maxlength="12" placeholder="12 digit angka" autocomplete="off"></label>
+<label>Alasan perubahan<input id="alasan" list="daftar" value="Email lama sudah tidak aktif" autocomplete="off"></label>
 <datalist id="daftar"><option value="Email lama sudah tidak aktif"><option value="Lupa kata sandi email lama"><option value="Email lama diretas"><option value="Salah penulisan alamat email"></datalist>
-<label>Email lama<input id="lama" type="email"></label>
-<label>Email baru<input id="baru" type="email"></label>
-<label>Tempat<input id="tempat" placeholder="Aceh Tenggara"></label>
+<fieldset><legend>Email lama</legend>
+<label class="opt"><input type="radio" name="modeLama" id="modeKetik" checked> Ketik email lama</label>
+<input id="lama" type="email" placeholder="nama@gmail.com" autocomplete="off">
+<label class="opt"><input type="radio" name="modeLama" id="modeStrip"> Tidak tahu email lama (ditulis “-”)</label>
+</fieldset>
+<label>Email baru<input id="baru" type="email" placeholder="nama@gmail.com" autocomplete="off"></label>
+<label>Tempat<input id="tempat" value="Aceh Tenggara" autocomplete="off"></label>
 <label>Tanggal surat<input id="tanggal" type="date"></label>
 <div class="actions">
 <button type="button" id="word">Unduh Word</button>
@@ -61,13 +88,48 @@ button.alt{background:transparent;color:var(--accent)}
 <script>
 const $=id=>document.getElementById(id);
 const ids=['nama','nip','pangkat','jabatan','instansi','hp','alasan','lama','baru','tempat','tanggal'];
-const val=id=>$(id).value.trim()||'....................';
+const LF=1.32;            // setara spasi 1,15 di Word (Arial)
+const CONTENT_W=159.2;    // lebar teks A4 dengan margin 2,54 cm (mm)
+const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+const raw=id=>id==='lama'&&$('modeStrip').checked?'-':$(id).value.trim();
+const fmt={
+  nip:v=>v.replace(/^(\d{8})(\d{6})(\d)(\d{3})$/,'$1 $2 $3 $4'),
+  hp:v=>v.replace(/^(\d{4})(\d{4})(\d{4})$/,'$1 $2 $3')
+};
+const val=id=>{const v=raw(id);return v?(fmt[id]?fmt[id](v):v):'....................'};
+
+// Aturan validasi tiap isian
+const rules={
+  nama:v=>v?'':'Nama wajib diisi.',
+  nip:v=>!v?'NIP wajib diisi.':/^\d{18}$/.test(v)?'':`NIP harus 18 digit angka tanpa spasi (baru ${v.length} digit).`,
+  pangkat:v=>v?'':'Pangkat/golongan wajib diisi.',
+  jabatan:v=>v?'':'Jabatan wajib diisi.',
+  instansi:v=>v?'':'Pilih salah satu instansi.',
+  hp:v=>!v?'No. HP wajib diisi.':/^\d{12}$/.test(v)?'':`No. HP harus 12 digit angka (baru ${v.length} digit).`,
+  alasan:v=>v?'':'Alasan wajib diisi.',
+  lama:v=>!v?'Ketik email lama atau pilih “Tidak tahu email lama”.':v==='-'||EMAIL.test(v)?'':'Format email belum benar, contoh: nama@gmail.com.',
+  baru:v=>!v?'Email baru wajib diisi.':EMAIL.test(v)?'':'Format email belum benar, contoh: nama@gmail.com.',
+  tempat:v=>v?'':'Tempat wajib diisi.',
+  tanggal:v=>v?'':'Tanggal surat wajib diisi.'
+};
+const touched=new Set();let submitted=false;
+function validate(){
+  let first=null;
+  for(const id of ids){
+    const e=rules[id](raw(id)),show=e&&(submitted||touched.has(id));
+    $('e_'+id).textContent=show?e:'';
+    $(id).setAttribute('aria-invalid',show?'true':'false');
+    if(e&&!first)first=id;
+  }
+  return first;
+}
 
 // Satu sumber isi surat untuk pratinjau, Word, dan PDF
 function surat(){
   const t=$('tanggal').value;
   const tgl=t?new Date(t+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'....................';
-  const P=x=>['p',x], F=(l,id)=>['f',l,val(id)], S=(x,b)=>['sig',x,b], _=['p',''];
+  const P=x=>['p',x],F=(l,id)=>['f',l,val(id)],S=(x,b)=>['sig',x,b],_=['p',''];
   return [['title','SURAT PERMOHONAN PERUBAHAN EMAIL ASN DIGITAL'],_,
     P('Yang bertanda tangan di bawah ini:'),
     F('Nama Lengkap','nama'),F('NIP','nip'),F('Pangkat/Golongan','pangkat'),F('Jabatan','jabatan'),F('Instansi','instansi'),F('No. Telepon/HP','hp'),_,
@@ -75,54 +137,71 @@ function surat(){
     ['reason',val('alasan')],_,
     P('Data email yang dimaksud adalah sebagai berikut:'),
     F('Email Lama','lama'),F('Email Baru','baru'),_,
-    P('Melalui surat ini, saya memohon agar pihak berwenang (Admin SIASN Instansi/BKN) dapat memproses perubahan data email saya tersebut.'),
+    P('Melalui surat ini, saya memohon agar pihak berwenang (Admin SIASN Instansi/BKN) dapat memproses perubahan data email saya tersebut.'),_,
     P('Demikian surat permohonan ini saya buat dengan sadar dan tanpa paksaan dari pihak mana pun, serta siap bertanggung jawab atas keabsahan data yang saya sampaikan.'),
     _,_,
     S(($('tempat').value.trim()||'..............')+', '+tgl),S('Yang Menyatakan,'),S(''),S(''),S(''),
     S(val('nama'),true),S('NIP. '+val('nip'))];
 }
 
+// Blok tanda tangan: rata kiri di 95 mm, bergeser ke kiri bila ada baris yang lebih lebar
+function sigLeft(items,measure){
+  const w=Math.max(0,...items.filter(i=>i[0]==='sig').map(i=>measure(i[1],i[2])));
+  return Math.max(0,Math.min(95,CONTENT_W-w-3));
+}
+
 function render(){
-  $('sheet').replaceChildren(...surat().map(([k,a,b])=>{
+  const out=[];let blk=null;
+  for(const [k,a,b] of surat()){
     const d=document.createElement('div');
-    d.className=k+(k==='sig'&&b?' b':'');
-    if(k==='f') [a,':',b].forEach(x=>{const s=document.createElement('span');s.textContent=x;d.append(s)});
+    d.className=k==='sig'?(b?'b':''):k;
+    if(k==='f')[a,':',b].forEach(x=>{const s=document.createElement('span');s.textContent=x;d.append(s)});
     else d.textContent=a;
-    return d;
-  }));
+    if(k==='sig'){
+      if(!blk){blk=document.createElement('div');blk.className='sigblock';out.push(blk)}
+      blk.append(d);
+    }else out.push(d);
+  }
+  $('sheet').replaceChildren(...out);
   fit();
 }
 function fit(){
-  const s=$('sheet'),z=Math.min(1,$('wrap').clientWidth/s.offsetWidth);
-  s.style.transform=`scale(${z})`;$('wrap').style.height=s.offsetHeight*z+'px';
+  const s=$('sheet'),w=$('wrap').clientWidth,sw=s.offsetWidth,z=Math.min(1,w/sw);
+  s.style.transform=`translateX(${(w-sw*z)/2}px) scale(${z})`;
+  $('wrap').style.height=s.offsetHeight*z+'px';
 }
 const fileName=ext=>'Surat_Perubahan_Email_'+($('nama').value.trim()||'ASN').replace(/[^\w]+/g,'_')+'.'+ext;
 
 async function word(){
   const {Document,Packer,Paragraph,TextRun,AlignmentType,TabStopType,UnderlineType}=docx;
   const tw=mm=>Math.round(mm*56.69);
-  const children=surat().map(([k,a,b])=>{
+  const cv=document.createElement('canvas').getContext('2d');
+  const measure=(t,b)=>{cv.font=(b?'bold ':'')+'12pt Arial, Helvetica, sans-serif';return cv.measureText(t).width*25.4/96};
+  const items=surat(),left=sigLeft(items,measure);
+  const children=items.map(([k,a,b])=>{
     if(k==='f') return new Paragraph({indent:{left:tw(61.7),hanging:tw(49)},tabStops:[{type:TabStopType.LEFT,position:tw(57.7)},{type:TabStopType.LEFT,position:tw(61.7)}],children:[new TextRun(a+'\t:\t'+b)]});
     const run={text:a,bold:k==='title'||k==='reason'||(k==='sig'&&b)};
     if(k==='reason'){run.italics=true;run.underline={type:UnderlineType.SINGLE}}
     return new Paragraph({
       alignment:k==='title'||k==='reason'?AlignmentType.CENTER:k==='p'?AlignmentType.JUSTIFIED:AlignmentType.LEFT,
-      indent:k==='sig'?{left:tw(95)}:undefined,children:[new TextRun(run)]});
+      indent:k==='sig'?{left:tw(left)}:undefined,children:[new TextRun(run)]});
   });
   const doc=new Document({
-    styles:{default:{document:{run:{font:'Arial',size:24}}}},
+    styles:{default:{document:{run:{font:'Arial',size:24},paragraph:{spacing:{line:276,lineRule:'auto',before:0,after:0}}}}},
     sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children}]});
   return Packer.toBlob(doc);
 }
 
 function pdf(){
   const d=new jspdf.jsPDF({unit:'mm',format:'a4'});
-  const L=25.4,W=159.2,H=5.7;let y=29;
-  d.setFontSize(12);
-  for(const [k,a,b] of surat()){
+  const L=25.4,W=CONTENT_W,H=12*LF/(72/25.4);let y=29;
+  d.setFontSize(12);d.setLineHeightFactor(LF);
+  const measure=(t,b)=>{d.setFont('helvetica',b?'bold':'normal');return d.getTextWidth(t)};
+  const items=surat(),left=sigLeft(items,measure);
+  for(const [k,a,b] of items){
     d.setFont('helvetica',k==='reason'?'bolditalic':k==='title'||(k==='sig'&&b)?'bold':'normal');
-    const x=k==='sig'?L+95:L;
-    const lines=d.splitTextToSize(k==='f'?b:a,k==='f'?W-61.7:k==='sig'?W-95:W);
+    const x=k==='sig'?L+left:L;
+    const lines=d.splitTextToSize(k==='f'?b:a,k==='f'?W-61.7:k==='sig'?W-left:W);
     const h=Math.max(lines.length,1)*H;
     if(y+h>272){d.addPage();y=29}
     if(k==='f'){d.text(a,L+12.7,y);d.text(':',L+57.7,y);d.text(lines,L+61.7,y)}
@@ -140,22 +219,33 @@ function save(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
-function check(){
-  const n=ids.filter(i=>!$(i).value.trim()).length;
-  const bad=['lama','baru'].some(i=>$(i).value&&!$(i).validity.valid);
-  $('msg').textContent=bad?'Format email belum benar, periksa kembali.':n?n+' isian masih kosong dan akan tampil sebagai titik-titik.':'';
-}
 async function run(fn){
-  check();
+  submitted=true;
+  const bad=validate();
+  if(bad){$('msg').textContent='Lengkapi isian yang ditandai merah terlebih dahulu.';$(bad).focus();return}
+  $('msg').textContent='';
   try{await fn()}catch(e){$('msg').textContent='Gagal membuat berkas. Periksa koneksi internet, lalu muat ulang halaman.'}
 }
+function syncLama(){$('lama').disabled=$('modeStrip').checked}
+
+ids.forEach(id=>{
+  const s=document.createElement('small');s.className='err';s.id='e_'+id;s.setAttribute('role','alert');
+  $(id).after(s);$(id).setAttribute('aria-describedby',s.id);
+});
 $('word').onclick=()=>run(async()=>save(await word(),fileName('docx')));
 $('pdf').onclick=()=>run(()=>pdf().save(fileName('pdf')));
-$('print').onclick=()=>{check();window.print()};
-$('form').addEventListener('input',render);
-$('form').addEventListener('reset',()=>setTimeout(()=>{$('msg').textContent='';render()}));
+$('print').onclick=()=>run(()=>window.print());
+$('form').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='nip')t.value=t.value.replace(/\D/g,'').slice(0,18);
+  if(t.id==='hp')t.value=t.value.replace(/\D/g,'').slice(0,12);
+  if(t.name==='modeLama'){syncLama();touched.add('lama')}
+  else if(t.id)touched.add(t.id);
+  $('msg').textContent='';validate();render();
+});
+$('form').addEventListener('reset',()=>setTimeout(()=>{touched.clear();submitted=false;syncLama();validate();$('msg').textContent='';render()}));
 addEventListener('resize',fit);
-render();
+syncLama();validate();render();
 </script>
 </body>
 </html>
