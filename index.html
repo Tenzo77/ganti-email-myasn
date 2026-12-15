@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surat Permohonan Perubahan Email ASN Digital</title>
+<style>
+:root{color-scheme:light;--bg:#e4e9e8;--panel:#fff;--ink:#16282c;--line:#b9c6c7;--accent:#0d5c63;--on:#fff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a1c;--panel:#1a2629;--ink:#e3eeee;--line:#41575b;--accent:#6cc4c4;--on:#08181a}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:18px 20px 4px}h1{margin:0;font-size:1.35rem}header p{margin:4px 0 0}
+main{display:grid;grid-template-columns:minmax(280px,380px) 1fr;gap:20px;padding:16px 20px;align-items:start}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border-radius:8px;padding:16px}
+label{display:block;margin-bottom:10px;font-weight:600}
+input{display:block;width:100%;margin-top:3px;padding:8px;font:inherit;font-weight:400;background:transparent;color:inherit;border:1px solid var(--line);border-radius:5px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+button{font:600 14px system-ui,sans-serif;padding:10px 14px;border-radius:5px;border:1px solid var(--accent);background:var(--accent);color:var(--on);cursor:pointer}
+button.alt{background:transparent;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#msg{margin:10px 0 0;min-height:1.4em}
+#wrap{overflow:hidden}
+#sheet{width:210mm;min-height:297mm;padding:25.4mm;background:#fff;color:#000;font:12pt/1.35 Arial,Helvetica,sans-serif;transform-origin:top left;overflow-wrap:anywhere}
+#sheet div{min-height:1.35em}
+.title{text-align:center;font-weight:700}.p{text-align:justify}
+.reason{text-align:center;font-weight:700;font-style:italic;text-decoration:underline}
+.f{display:grid;grid-template-columns:45mm 4mm 1fr;padding-left:12.7mm}
+.sig{margin-left:95mm}.b{font-weight:700}
+@media print{@page{size:A4;margin:25.4mm}body{background:#fff}header,.panel{display:none}main{display:block;padding:0}#wrap{overflow:visible;height:auto!important}#sheet{width:auto;min-height:0;padding:0;transform:none!important}}
+</style>
+</head>
+<body>
+<header><h1>Surat Permohonan Perubahan Email ASN Digital</h1><p>Isi data, periksa pratinjau, lalu cetak atau unduh. Data tidak dikirim atau disimpan ke mana pun.</p></header>
+<main>
+<form class="panel" id="form" onsubmit="return false">
+<label>Nama lengkap dan gelar<input id="nama"></label>
+<label>NIP<input id="nip" inputmode="numeric"></label>
+<label>Pangkat/Golongan<input id="pangkat" placeholder="Penata Muda III/a"></label>
+<label>Jabatan<input id="jabatan"></label>
+<label>Instansi<input id="instansi"></label>
+<label>No. telepon/HP<input id="hp" type="tel"></label>
+<label>Alasan perubahan<input id="alasan" list="daftar" value="Email lama sudah tidak aktif"></label>
+<datalist id="daftar"><option value="Email lama sudah tidak aktif"><option value="Lupa kata sandi email lama"><option value="Email lama diretas"><option value="Salah penulisan alamat email"></datalist>
+<label>Email lama<input id="lama" type="email"></label>
+<label>Email baru<input id="baru" type="email"></label>
+<label>Tempat<input id="tempat" placeholder="Aceh Tenggara"></label>
+<label>Tanggal surat<input id="tanggal" type="date"></label>
+<div class="actions">
+<button type="button" id="word">Unduh Word</button>
+<button type="button" id="pdf">Unduh PDF</button>
+<button type="button" class="alt" id="print">Cetak</button>
+<button type="reset" class="alt">Kosongkan</button>
+</div>
+<p id="msg" role="status"></p>
+</form>
+<div id="wrap"><article id="sheet" aria-label="Pratinjau surat"></article></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ids=['nama','nip','pangkat','jabatan','instansi','hp','alasan','lama','baru','tempat','tanggal'];
+const val=id=>$(id).value.trim()||'....................';
+
+// Satu sumber isi surat untuk pratinjau, Word, dan PDF
+function surat(){
+  const t=$('tanggal').value;
+  const tgl=t?new Date(t+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'....................';
+  const P=x=>['p',x], F=(l,id)=>['f',l,val(id)], S=(x,b)=>['sig',x,b], _=['p',''];
+  return [['title','SURAT PERMOHONAN PERUBAHAN EMAIL ASN DIGITAL'],_,
+    P('Yang bertanda tangan di bawah ini:'),
+    F('Nama Lengkap','nama'),F('NIP','nip'),F('Pangkat/Golongan','pangkat'),F('Jabatan','jabatan'),F('Instansi','instansi'),F('No. Telepon/HP','hp'),_,
+    P('Dengan ini menyatakan bahwa alamat email yang terdaftar pada sistem layanan digital kepegawaian Badan Kepegawaian Negara (BKN), termasuk MyASN dan ASN Digital, perlu dilakukan perubahan dikarenakan:'),
+    ['reason',val('alasan')],_,
+    P('Data email yang dimaksud adalah sebagai berikut:'),
+    F('Email Lama','lama'),F('Email Baru','baru'),_,
+    P('Melalui surat ini, saya memohon agar pihak berwenang (Admin SIASN Instansi/BKN) dapat memproses perubahan data email saya tersebut.'),
+    P('Demikian surat pernyataan ini saya buat dengan sadar dan tanpa paksaan dari pihak mana pun, serta siap bertanggung jawab atas keabsahan data yang saya sampaikan. Surat pernyataan ini dibuat untuk dipergunakan sebagaimana mestinya.'),
+    _,_,
+    S(($('tempat').value.trim()||'..............')+', '+tgl),S('Yang Menyatakan,'),S(''),S(''),S(''),
+    S(val('nama'),true),S('NIP. '+val('nip'))];
+}
+
+function render(){
+  $('sheet').replaceChildren(...surat().map(([k,a,b])=>{
+    const d=document.createElement('div');
+    d.className=k+(k==='sig'&&b?' b':'');
+    if(k==='f') [a,':',b].forEach(x=>{const s=document.createElement('span');s.textContent=x;d.append(s)});
+    else d.textContent=a;
+    return d;
+  }));
+  fit();
+}
+function fit(){
+  const s=$('sheet'),z=Math.min(1,$('wrap').clientWidth/s.offsetWidth);
+  s.style.transform=`scale(${z})`;$('wrap').style.height=s.offsetHeight*z+'px';
+}
+const fileName=ext=>'Surat_Perubahan_Email_'+($('nama').value.trim()||'ASN').replace(/[^\w]+/g,'_')+'.'+ext;
+
+async function word(){
+  const {Document,Packer,Paragraph,TextRun,AlignmentType,TabStopType,UnderlineType}=docx;
+  const tw=mm=>Math.round(mm*56.69);
+  const children=surat().map(([k,a,b])=>{
+    if(k==='f') return new Paragraph({indent:{left:tw(61.7),hanging:tw(49)},tabStops:[{type:TabStopType.LEFT,position:tw(57.7)},{type:TabStopType.LEFT,position:tw(61.7)}],children:[new TextRun(a+'\t:\t'+b)]});
+    const run={text:a,bold:k==='title'||k==='reason'||(k==='sig'&&b)};
+    if(k==='reason'){run.italics=true;run.underline={type:UnderlineType.SINGLE}}
+    return new Paragraph({
+      alignment:k==='title'||k==='reason'?AlignmentType.CENTER:k==='p'?AlignmentType.JUSTIFIED:AlignmentType.LEFT,
+      indent:k==='sig'?{left:tw(95)}:undefined,children:[new TextRun(run)]});
+  });
+  const doc=new Document({
+    styles:{default:{document:{run:{font:'Arial',size:24}}}},
+    sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1440,bottom:1440,left:1440,right:1440}}},children}]});
+  return Packer.toBlob(doc);
+}
+
+function pdf(){
+  const d=new jspdf.jsPDF({unit:'mm',format:'a4'});
+  const L=25.4,W=159.2,H=5.7;let y=29;
+  d.setFontSize(12);
+  for(const [k,a,b] of surat()){
+    d.setFont('helvetica',k==='reason'?'bolditalic':k==='title'||(k==='sig'&&b)?'bold':'normal');
+    const x=k==='sig'?L+95:L;
+    const lines=d.splitTextToSize(k==='f'?b:a,k==='f'?W-61.7:k==='sig'?W-95:W);
+    const h=Math.max(lines.length,1)*H;
+    if(y+h>272){d.addPage();y=29}
+    if(k==='f'){d.text(a,L+12.7,y);d.text(':',L+57.7,y);d.text(lines,L+61.7,y)}
+    else if(k==='title'||k==='reason'){
+      lines.forEach((t,i)=>{d.text(t,105,y+i*H,{align:'center'});
+        if(k==='reason'){const w=d.getTextWidth(t);d.line(105-w/2,y+i*H+1,105+w/2,y+i*H+1)}});
+    }else if(k==='p'&&lines.length>1) d.text(a,x,y,{maxWidth:W,align:'justify'});
+    else d.text(lines,x,y);
+    y+=h;
+  }
+  return d;
+}
+
+function save(blob,name){
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+  document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function check(){
+  const n=ids.filter(i=>!$(i).value.trim()).length;
+  const bad=['lama','baru'].some(i=>$(i).value&&!$(i).validity.valid);
+  $('msg').textContent=bad?'Format email belum benar, periksa kembali.':n?n+' isian masih kosong dan akan tampil sebagai titik-titik.':'';
+}
+async function run(fn){
+  check();
+  try{await fn()}catch(e){$('msg').textContent='Gagal membuat berkas. Periksa koneksi internet, lalu muat ulang halaman.'}
+}
+$('word').onclick=()=>run(async()=>save(await word(),fileName('docx')));
+$('pdf').onclick=()=>run(()=>pdf().save(fileName('pdf')));
+$('print').onclick=()=>{check();window.print()};
+$('form').addEventListener('input',render);
+$('form').addEventListener('reset',()=>setTimeout(()=>{$('msg').textContent='';render()}));
+addEventListener('resize',fit);
+render();
+</script>
+</body>
+</html>
