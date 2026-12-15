@@ -50,17 +50,17 @@ dialog h2{margin:0 0 8px;font-size:1.1rem}dialog p{margin:0}dialog form{text-ali
 <label>Instansi
 <select id="instansi">
 <option value="">Pilih instansi</option>
-<option>SMA NEGERI 1 KUTACANE</option><option>SMA NEGERI 2 KUTACANE</option><option>SMA NEGERI 3 KUTACANE</option>
-<option>SMA NEGERI 1 BADAR</option><option>SMA NEGERI 2 BADAR</option>
-<option>SMA NEGERI 1 LAWE BULAN</option><option>SMA NEGERI 2 LAWE BULAN</option>
-<option>SMA NEGERI 1 LAWE SIGALA-GALA</option><option>SMA NEGERI 2 LAWE SIGALA-GALA</option><option>SMA NEGERI 3 LAWE SIGALA-GALA</option>
-<option>SMA NEGERI 1 BAMBEL</option><option>SMA NEGERI LAWE SUMUR</option><option>SMA NEGERI 1 LAWE ALAS</option>
-<option>SMA NEGERI SEMADAM</option><option>SMA NEGERI 1 KETAMBE</option><option>SMA NEGERI 1 LEUSER</option>
-<option>SMA NEGERI PERISAI KUTACANE</option><option>SMA NEGERI 1 TANOH ALAS</option><option>SMA NEGERI BABUL RAHMAH</option>
-<option>SMA NEGERI 1 DARUL HASANAH</option>
-<option>SMK NEGERI 1 KUTACANE</option><option>SMK NEGERI 2 KUTACANE</option><option>SMK NEGERI 3 KUTACANE</option><option>SMK NEGERI 4 KUTACANE</option>
-<option>SMK NEGERI DARUL HASANAH</option><option>SMK-PP NEGERI KUTACANE</option>
-<option>SLB NEGERI SEMADAM</option><option>SLB NEGERI ACEH TENGGARA</option>
+<option>SMA Negeri 1 Kutacane</option><option>SMA Negeri 2 Kutacane</option><option>SMA Negeri 3 Kutacane</option>
+<option>SMA Negeri 1 Badar</option><option>SMA Negeri 2 Badar</option>
+<option>SMA Negeri 1 Lawe Bulan</option><option>SMA Negeri 2 Lawe Bulan</option>
+<option>SMA Negeri 1 Lawe Sigala-Gala</option><option>SMA Negeri 2 Lawe Sigala-Gala</option><option>SMA Negeri 3 Lawe Sigala-Gala</option>
+<option>SMA Negeri 1 Bambel</option><option>SMA Negeri Lawe Sumur</option><option>SMA Negeri 1 Lawe Alas</option>
+<option>SMA Negeri Semadam</option><option>SMA Negeri 1 Ketambe</option><option>SMA Negeri 1 Leuser</option>
+<option>SMA Negeri Perisai Kutacane</option><option>SMA Negeri 1 Tanoh Alas</option><option>SMA Negeri Babul Rahmah</option>
+<option>SMA Negeri 1 Darul Hasanah</option>
+<option>SMK Negeri 1 Kutacane</option><option>SMK Negeri 2 Kutacane</option><option>SMK Negeri 3 Kutacane</option><option>SMK Negeri 4 Kutacane</option>
+<option>SMK Negeri Darul Hasanah</option><option>SMK-PP Negeri Kutacane</option>
+<option>SLB Negeri Semadam</option><option>SLB Negeri Aceh Tenggara</option>
 </select></label>
 <label>No. WhatsApp yang bisa dihubungi<input id="hp" type="tel" inputmode="numeric" maxlength="12" placeholder="12 digit angka" autocomplete="off"></label>
 <label>Alasan perubahan<input id="alasan" list="daftar" value="Email lama sudah tidak aktif" autocomplete="off"></label>
@@ -131,7 +131,7 @@ function surat(){
   return [['title','SURAT PERMOHONAN PERUBAHAN EMAIL ASN DIGITAL'],_,
     P('Yang bertanda tangan di bawah ini:'),
     F('Nama Lengkap','nama'),F('NIP','nip'),F('Pangkat/Golongan','pangkat'),F('Jabatan','jabatan'),F('Instansi','instansi'),F('No. WhatsApp','hp'),_,
-    P('Dengan ini menyatakan bahwa alamat email yang terdaftar pada sistem layanan digital kepegawaian Badan Kepegawaian Negara (BKN), termasuk MyASN dan ASN Digital, perlu dilakukan perubahan dikarenakan:'),
+    P('Dengan ini menyatakan bahwa alamat email yang terdaftar pada sistem layanan digital Badan Kepegawaian Negara (BKN), termasuk ASN Digital, MyASN dan E-Kinerja, perlu dilakukan perubahan dikarenakan:'),
     ['reason',val('alasan')],_,
     P('Data email yang dimaksud adalah sebagai berikut:'),
     F('Email Lama','lama'),F('Email Baru','baru'),_,
